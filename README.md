@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AuditCEO
 
-## Getting Started
-
-First, run the development server:
+Audit de sites e-commerce à partir de leur dirigeant. Next.js 16, React 19, Three.js.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Le buste
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tout le site tourne autour d'un buste en 140 lamelles, découpé en six strates : une par critère d'audit.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Fichier | Rôle |
+| --- | --- |
+| `scripts/bake-bust.mjs` | Sculpte le buste et génère `public/bust.bin` (`node scripts/bake-bust.mjs`) |
+| `src/three/bust.ts` | Géométrie des lamelles et shaders |
+| `src/three/engine.ts` | Cadrage, lumière et animation de chaque scène |
+| `src/three/store.ts` | Notes, focus et état d'analyse envoyés par l'interface à la scène |
+| `src/components/Stage.tsx` | Canvas persistant et couleur de fond selon la section |
 
-## Learn More
+Une section choisit sa scène et sa couleur avec `data-scene` et `data-ground`. `data-scene="none"` désigne une section pleine, qui recouvre le canvas.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Le score vient de `src/lib/audit.ts`. Il est calculé à partir du formulaire seul, sans source externe.
